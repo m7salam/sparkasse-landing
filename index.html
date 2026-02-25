@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sparkasse — Your Money. Your Future.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ── Reset & Base ─────────────────────────────────────────────── */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --red:       #CC0000;
+        --red-dark:  #990000;
+        --red-light: #FF2222;
+        --black:     #0A0A0A;
+        --dark:      #111111;
+        --card:      #1A1A1A;
+        --border:    rgba(255,255,255,0.08);
+        --text:      #F5F5F5;
+        --muted:     rgba(255,255,255,0.50);
+        --font:      'Inter', sans-serif;
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: var(--font);
+        background: var(--black);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      a { text-decoration: none; color: inherit; }
+      img { display: block; max-width: 100%; }
+      ul { list-style: none; }
+
+      /* ── Utility ──────────────────────────────────────────────────── */
+      .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+      .tag {
+        display: inline-block;
+        background: rgba(204,0,0,0.15);
+        color: var(--red-light);
+        border: 1px solid rgba(204,0,0,0.3);
+        border-radius: 100px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 6px 14px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font);
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 14px 28px;
+        cursor: pointer;
+        border: none;
+        transition: all 0.25s ease;
+      }
+      .btn-primary {
+        background: var(--red);
+        color: #fff;
+        box-shadow: 0 0 0 0 rgba(204,0,0,0.5);
+      }
+      .btn-primary:hover {
+        background: var(--red-light);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 40px rgba(204,0,0,0.4);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .btn-ghost:hover {
+        border-color: rgba(255,255,255,0.25);
+        background: rgba(255,255,255,0.05);
+      }
+
+      /* ── Noise overlay ────────────────────────────────────────────── */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+
+      /* ── NAV ──────────────────────────────────────────────────────── */
+      nav {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 100;
+        padding: 20px 0;
+        transition: background 0.3s, backdrop-filter 0.3s;
+      }
+      nav.scrolled {
+        background: rgba(10,10,10,0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .logo-s {
+        width: 36px; height: 36px;
+        background: var(--red);
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        font-weight: 900;
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(204,0,0,0.5);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .nav-links a:hover { color: var(--text); }
+      .nav-cta { display: flex; gap: 10px; }
+
+      /* ── HERO ─────────────────────────────────────────────────────── */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        padding: 140px 0 100px;
+        overflow: hidden;
+      }
+
+      /* animated gradient orbs */
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.18;
+        animation: float 8s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .orb-1 { width: 600px; height: 600px; background: var(--red); top: -100px; left: -150px; animation-delay: 0s; }
+      .orb-2 { width: 400px; height: 400px; background: #FF6600; bottom: 0; right: -100px; animation-delay: -3s; }
+      .orb-3 { width: 300px; height: 300px; background: var(--red-dark); top: 40%; left: 40%; animation-delay: -6s; }
+      @keyframes float {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50%       { transform: translateY(-30px) scale(1.05); }
+      }
+
+      .hero-badge { margin-bottom: 28px; }
+      .hero-title {
+        font-size: clamp(48px, 7vw, 88px);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1.0;
+        max-width: 800px;
+        margin-bottom: 24px;
+      }
+      .hero-title .accent {
+        background: linear-gradient(135deg, var(--red-light), #FF6633);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-sub {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 520px;
+        margin-bottom: 40px;
+        font-weight: 400;
+        line-height: 1.7;
+      }
+      .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+      .hero-scroll {
+        margin-top: 100px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .scroll-line {
+        width: 40px; height: 1px;
+        background: linear-gradient(90deg, var(--red), transparent);
+      }
+
+      /* trust bar */
+      .trust-bar {
+        background: var(--card);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 28px 0;
+      }
+      .trust-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .trust-icon {
+        width: 40px; height: 40px;
+        background: rgba(204,0,0,0.12);
+        border: 1px solid rgba(204,0,0,0.2);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .trust-label { font-size: 13px; color: var(--muted); }
+      .trust-value { font-size: 15px; font-weight: 700; }
+
+      /* ── STATS ────────────────────────────────────────────────────── */
+      .stats { padding: 100px 0; }
+      .section-header { margin-bottom: 64px; }
+      .section-title {
+        font-size: clamp(32px, 4vw, 52px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-top: 16px;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2px;
+        background: var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .stat-card {
+        background: var(--card);
+        padding: 40px 32px;
+        transition: background 0.2s;
+      }
+      .stat-card:hover { background: #1f1f1f; }
+      .stat-num {
+        font-size: 52px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        background: linear-gradient(135deg, #fff 60%, var(--muted));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+      }
+      .stat-num span { color: var(--red-light); -webkit-text-fill-color: var(--red-light); }
+      .stat-desc { font-size: 14px; color: var(--muted); font-weight: 400; }
+
+      /* ── SERVICES ─────────────────────────────────────────────────── */
+      .services { padding: 0 0 100px; }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+        margin-top: 48px;
+      }
+      .service-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 36px 32px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .service-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(204,0,0,0.06), transparent);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .service-card:hover { border-color: rgba(204,0,0,0.3); transform: translateY(-4px); }
+      .service-card:hover::before { opacity: 1; }
+      .service-icon {
+        width: 52px; height: 52px;
+        background: rgba(204,0,0,0.12);
+        border: 1px solid rgba(204,0,0,0.2);
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+        margin-bottom: 24px;
+      }
+      .service-title {
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+      }
+      .service-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+      .service-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--red-light);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: gap 0.2s;
+      }
+      .service-card:hover .service-link { gap: 10px; }
+
+      /* ── APP SECTION ──────────────────────────────────────────────── */
+      .app-section {
+        padding: 0 0 100px;
+      }
+      .app-inner {
+        background: linear-gradient(135deg, var(--card), #1f1010);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 480px;
+        position: relative;
+      }
+      .app-inner::after {
+        content: '';
+        position: absolute;
+        right: 0; top: 0; bottom: 0; width: 50%;
+        background: radial-gradient(ellipse at right center, rgba(204,0,0,0.12) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .app-content {
+        padding: 64px 56px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 24px;
+      }
+      .app-content .section-title { margin-top: 0; }
+      .app-features { display: flex; flex-direction: column; gap: 16px; margin: 8px 0; }
+      .app-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .check-icon {
+        width: 22px; height: 22px;
+        background: rgba(204,0,0,0.15);
+        border: 1px solid rgba(204,0,0,0.25);
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        flex-shrink: 0;
+        margin-top: 1px;
+        color: var(--red-light);
+      }
+      .app-visual {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+        padding: 40px;
+      }
+      .phone-mockup {
+        width: 220px;
+        height: 420px;
+        background: linear-gradient(160deg, #252525, #1a1a1a);
+        border-radius: 36px;
+        border: 2px solid rgba(255,255,255,0.1);
+        box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transform: rotate(3deg);
+        transition: transform 0.4s ease;
+      }
+      .app-inner:hover .phone-mockup { transform: rotate(0deg) scale(1.02); }
+      .phone-screen-top {
+        height: 3px;
+        background: var(--red);
+      }
+      .phone-notch {
+        width: 80px; height: 22px;
+        background: #111;
+        border-radius: 0 0 14px 14px;
+        margin: 0 auto;
+      }
+      .phone-balance {
+        padding: 20px 20px 12px;
+        text-align: center;
+      }
+      .phone-balance-label { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+      .phone-balance-amount { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+      .phone-balance-change {
+        font-size: 10px;
+        color: #22C55E;
+        margin-top: 2px;
+      }
+      .phone-divider { height: 1px; background: var(--border); margin: 0 16px; }
+      .phone-actions {
+        display: flex;
+        justify-content: space-around;
+        padding: 16px;
+        gap: 8px;
+      }
+      .phone-action {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 9px;
+        color: var(--muted);
+      }
+      .phone-action-icon {
+        width: 36px; height: 36px;
+        background: rgba(204,0,0,0.12);
+        border: 1px solid rgba(204,0,0,0.2);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+      }
+      .phone-txs { padding: 8px 16px; flex: 1; }
+      .phone-tx-title { font-size: 10px; font-weight: 700; margin-bottom: 10px; }
+      .phone-tx {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 10px;
+      }
+      .phone-tx-icon {
+        width: 26px; height: 26px;
+        border-radius: 8px;
+        background: var(--card);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        margin-right: 8px;
+      }
+      .phone-tx-info { flex: 1; }
+      .phone-tx-name { font-weight: 600; }
+      .phone-tx-date { color: var(--muted); font-size: 9px; }
+      .phone-tx-amount { font-weight: 700; }
+      .phone-tx-amount.neg { color: #F87171; }
+      .phone-tx-amount.pos { color: #4ADE80; }
+      .phone-tx-row { display: flex; align-items: center; }
+
+      /* ── TESTIMONIALS ─────────────────────────────────────────────── */
+      .testimonials { padding: 0 0 100px; }
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+        margin-top: 48px;
+      }
+      .testi-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px;
+        transition: border-color 0.2s;
+      }
+      .testi-card:hover { border-color: rgba(204,0,0,0.2); }
+      .stars { color: var(--red); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+      .testi-text {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.75;
+        margin-bottom: 24px;
+        font-style: italic;
+      }
+      .testi-author { display: flex; align-items: center; gap: 12px; }
+      .testi-avatar {
+        width: 40px; height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--red-dark), var(--red));
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .testi-name { font-size: 14px; font-weight: 600; }
+      .testi-role { font-size: 12px; color: var(--muted); }
+
+      /* ── CTA ──────────────────────────────────────────────────────── */
+      .cta-section { padding: 0 0 120px; }
+      .cta-box {
+        background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 50%, #FF3300 100%);
+        border-radius: 28px;
+        padding: 80px 64px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-box::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .cta-title {
+        font-size: clamp(32px, 4vw, 52px);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 16px;
+        position: relative;
+      }
+      .cta-sub {
+        font-size: 17px;
+        opacity: 0.85;
+        margin-bottom: 40px;
+        position: relative;
+      }
+      .cta-actions {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+      }
+      .btn-white {
+        background: #fff;
+        color: var(--red-dark);
+        font-weight: 700;
+      }
+      .btn-white:hover {
+        background: #f0f0f0;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      }
+      .btn-outline-white {
+        background: transparent;
+        color: #fff;
+        border: 2px solid rgba(255,255,255,0.5);
+      }
+      .btn-outline-white:hover {
+        border-color: #fff;
+        background: rgba(255,255,255,0.1);
+      }
+
+      /* ── FOOTER ───────────────────────────────────────────────────── */
+      footer {
+        background: var(--card);
+        border-top: 1px solid var(--border);
+        padding: 64px 0 32px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 56px;
+      }
+      .footer-brand p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 16px;
+        max-width: 260px;
+        line-height: 1.7;
+      }
+      .footer-col h4 {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+      .footer-col a {
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .footer-col a:hover { color: var(--text); }
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-links { display: flex; gap: 24px; }
+      .footer-links a:hover { color: var(--text); }
+
+      /* ── Scroll animations ────────────────────────────────────────── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+      /* ── Responsive ───────────────────────────────────────────────── */
+      @media (max-width: 900px) {
+        .nav-links { display: none; }
+        .app-inner { grid-template-columns: 1fr; }
+        .app-visual { display: none; }
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 600px) {
+        .trust-inner { flex-direction: column; align-items: flex-start; }
+        .footer-grid { grid-template-columns: 1fr; }
+        .cta-box { padding: 48px 24px; }
+        .app-content { padding: 40px 28px; }
+        .nav-cta .btn-ghost { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ── NAV ───────────────────────────────────────────────────────── -->
+    <nav id="nav">
+      <div class="container">
+        <div class="nav-inner">
+          <a href="#" class="logo">
+            <div class="logo-s">S</div>
+            Sparkasse
+          </a>
+          <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#app">Mobile Banking</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a href="#" class="btn btn-ghost">Sign In</a>
+            <a href="#" class="btn btn-primary">Open Account</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── HERO ──────────────────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="container" style="position:relative;z-index:1;">
+        <div class="hero-badge fade-up">
+          <span class="tag">✦ Germany's most trusted bank since 1778</span>
+        </div>
+        <h1 class="hero-title fade-up">
+          Your Money.<br/>
+          <span class="accent">Your Future.</span><br/>
+          Your Sparkasse.
+        </h1>
+        <p class="hero-sub fade-up">
+          Banking that puts you first. Over 50 million customers trust Sparkasse with their savings, investments, and everyday finances — right in your pocket.
+        </p>
+        <div class="hero-actions fade-up">
+          <a href="#" class="btn btn-primary">
+            Open Free Account
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#services" class="btn btn-ghost">Explore Services</a>
+        </div>
+        <div class="hero-scroll fade-up">
+          <div class="scroll-line"></div>
+          Scroll to discover
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TRUST BAR ──────────────────────────────────────────────────── -->
+    <div class="trust-bar">
+      <div class="container">
+        <div class="trust-inner">
+          <div class="trust-item">
+            <div class="trust-icon">🏦</div>
+            <div>
+              <div class="trust-value">50M+</div>
+              <div class="trust-label">Customers in Germany</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🌍</div>
+            <div>
+              <div class="trust-value">370+</div>
+              <div class="trust-label">Regional savings banks</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">💶</div>
+            <div>
+              <div class="trust-value">€1.2T</div>
+              <div class="trust-label">Total assets</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">⭐</div>
+            <div>
+              <div class="trust-value">246 Years</div>
+              <div class="trust-label">Of banking expertise</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STATS ──────────────────────────────────────────────────────── -->
+    <section class="stats" id="about">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="tag">By the numbers</span>
+          <h2 class="section-title">The backbone of<br/>German banking</h2>
+        </div>
+        <div class="stats-grid fade-up">
+          <div class="stat-card">
+            <div class="stat-num">50<span>M</span></div>
+            <div class="stat-desc">Active customers across Germany</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">370<span>+</span></div>
+            <div class="stat-desc">Local Sparkasse branches nationwide</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">25<span>K</span></div>
+            <div class="stat-desc">ATMs in the Sparkasse network</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">99<span>%</span></div>
+            <div class="stat-desc">Customer satisfaction rate (2024)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SERVICES ───────────────────────────────────────────────────── -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="tag">What we offer</span>
+          <h2 class="section-title">Everything you need,<br/>under one roof</h2>
+        </div>
+        <div class="services-grid">
+          <div class="service-card fade-up">
+            <div class="service-icon">💳</div>
+            <div class="service-title">Everyday Banking</div>
+            <div class="service-desc">Free Girokonto with instant card, Apple/Google Pay, and real-time notifications. Banking the modern way.</div>
+            <div class="service-link">Learn more <span>→</span></div>
+          </div>
+          <div class="service-card fade-up">
+            <div class="service-icon">📈</div>
+            <div class="service-title">Savings & Investments</div>
+            <div class="service-desc">Tagesgeld, Festgeld, ETFs, and managed portfolios. Watch your money grow with competitive interest rates.</div>
+            <div class="service-link">Learn more <span>→</span></div>
+          </div>
+          <div class="service-card fade-up">
+            <div class="service-icon">🏠</div>
+            <div class="service-title">Real Estate & Loans</div>
+            <div class="service-desc">Competitive mortgage rates, personal loans, and expert advice for your biggest life decisions.</div>
+            <div class="service-link">Learn more <span>→</span></div>
+          </div>
+          <div class="service-card fade-up">
+            <div class="service-icon">🛡️</div>
+            <div class="service-title">Insurance</div>
+            <div class="service-desc">Life, health, home, and auto insurance tailored to you. Complete protection for what matters most.</div>
+            <div class="service-link">Learn more <span>→</span></div>
+          </div>
+          <div class="service-card fade-up">
+            <div class="service-icon">🌐</div>
+            <div class="service-title">Business Banking</div>
+            <div class="service-desc">From Freiberufler to GmbH — business accounts, merchant services, and SME financing designed for growth.</div>
+            <div class="service-link">Learn more <span>→</span></div>
+          </div>
+          <div class="service-card fade-up">
+            <div class="service-icon">👵</div>
+            <div class="service-title">Retirement Planning</div>
+            <div class="service-desc">Riester, Rürup, and private pension plans. Secure your financial independence for decades to come.</div>
+            <div class="service-link">Learn more <span>→</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── APP SECTION ────────────────────────────────────────────────── -->
+    <section class="app-section" id="app">
+      <div class="container">
+        <div class="app-inner fade-up">
+          <div class="app-content">
+            <span class="tag">Mobile Banking</span>
+            <h2 class="section-title">Your bank lives in your pocket</h2>
+            <div class="app-features">
+              <div class="app-feature">
+                <div class="check-icon">✓</div>
+                <span>Instant transfers with IBAN scan — send money in seconds</span>
+              </div>
+              <div class="app-feature">
+                <div class="check-icon">✓</div>
+                <span>Real-time spending insights with smart categorisation</span>
+              </div>
+              <div class="app-feature">
+                <div class="check-icon">✓</div>
+                <span>Biometric login — Face ID and fingerprint secured</span>
+              </div>
+              <div class="app-feature">
+                <div class="check-icon">✓</div>
+                <span>Freeze/unfreeze your card instantly from the app</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="#" class="btn btn-primary">
+                <span>📱</span> App Store
+              </a>
+              <a href="#" class="btn btn-ghost">
+                <span>🤖</span> Google Play
+              </a>
+            </div>
+          </div>
+          <div class="app-visual">
+            <div class="phone-mockup">
+              <div class="phone-screen-top"></div>
+              <div class="phone-notch"></div>
+              <div class="phone-balance">
+                <div class="phone-balance-label">Total Balance</div>
+                <div class="phone-balance-amount">€8,420.50</div>
+                <div class="phone-balance-change">↑ +€240 this month</div>
+              </div>
+              <div class="phone-divider"></div>
+              <div class="phone-actions">
+                <div class="phone-action">
+                  <div class="phone-action-icon">↑</div>
+                  <span>Send</span>
+                </div>
+                <div class="phone-action">
+                  <div class="phone-action-icon">↓</div>
+                  <span>Request</span>
+                </div>
+                <div class="phone-action">
+                  <div class="phone-action-icon">+</div>
+                  <span>Top Up</span>
+                </div>
+                <div class="phone-action">
+                  <div class="phone-action-icon">⋯</div>
+                  <span>More</span>
+                </div>
+              </div>
+              <div class="phone-divider"></div>
+              <div class="phone-txs">
+                <div class="phone-tx-title">Recent Transactions</div>
+                <div class="phone-tx">
+                  <div class="phone-tx-row">
+                    <div class="phone-tx-icon">🛒</div>
+                    <div class="phone-tx-info">
+                      <div class="phone-tx-name">Rewe</div>
+                      <div class="phone-tx-date">Today</div>
+                    </div>
+                  </div>
+                  <div class="phone-tx-amount neg">-€42.80</div>
+                </div>
+                <div class="phone-tx">
+                  <div class="phone-tx-row">
+                    <div class="phone-tx-icon">💼</div>
+                    <div class="phone-tx-info">
+                      <div class="phone-tx-name">Salary</div>
+                      <div class="phone-tx-date">Feb 1</div>
+                    </div>
+                  </div>
+                  <div class="phone-tx-amount pos">+€3,200</div>
+                </div>
+                <div class="phone-tx">
+                  <div class="phone-tx-row">
+                    <div class="phone-tx-icon">☕</div>
+                    <div class="phone-tx-info">
+                      <div class="phone-tx-name">Starbucks</div>
+                      <div class="phone-tx-date">Jan 31</div>
+                    </div>
+                  </div>
+                  <div class="phone-tx-amount neg">-€5.40</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ───────────────────────────────────────────────── -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="tag">Customer stories</span>
+          <h2 class="section-title">Trusted by millions,<br/>loved by all</h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testi-card fade-up">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"I've been with Sparkasse for 15 years. The new app is incredible — everything I need in one place. The personal service from my local branch is unmatched."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">AK</div>
+              <div>
+                <div class="testi-name">Anna K.</div>
+                <div class="testi-role">Teacher, Munich</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card fade-up">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"Opened my business account in 20 minutes online. The SME loan process was transparent and fast. Sparkasse really understands small businesses."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">MR</div>
+              <div>
+                <div class="testi-name">Markus R.</div>
+                <div class="testi-role">Founder, Berlin</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card fade-up">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"As an expat in Germany, Sparkasse made banking so easy. English support, great app, and my Girokonto was ready before my first week ended."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">SL</div>
+              <div>
+                <div class="testi-name">Sofia L.</div>
+                <div class="testi-role">Engineer, Frankfurt</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ────────────────────────────────────────────────────────── -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box fade-up">
+          <h2 class="cta-title">Ready to start your<br/>financial journey?</h2>
+          <p class="cta-sub">Open a free account in minutes. No fees, no surprises.</p>
+          <div class="cta-actions">
+            <a href="#" class="btn btn-white">
+              Open Free Account
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#" class="btn btn-outline-white">Find Your Branch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo">
+              <div class="logo-s">S</div>
+              Sparkasse
+            </div>
+            <p>Germany's most trusted bank, serving communities since 1778. Local expertise with national strength.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Products</h4>
+            <ul>
+              <li><a href="#">Current Account</a></li>
+              <li><a href="#">Savings</a></li>
+              <li><a href="#">Investments</a></li>
+              <li><a href="#">Mortgages</a></li>
+              <li><a href="#">Insurance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Newsroom</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Sustainability</a></li>
+              <li><a href="#">Investor Relations</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Centre</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Find Branch</a></li>
+              <li><a href="#">Security Tips</a></li>
+              <li><a href="#">Accessibility</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2025 Sparkasse · Concept redesign by Koko 🦾</span>
+          <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Legal</a>
+            <a href="#">Cookies</a>
+            <a href="#">Imprint</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Nav scroll effect
+      const nav = document.getElementById('nav');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+      });
+
+      // Scroll-triggered fade-up animations
+      const fadeEls = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), i * 80);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      fadeEls.forEach(el => observer.observe(el));
+    </script>
+  </body>
+</html>
